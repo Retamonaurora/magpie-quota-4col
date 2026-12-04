@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>额度 4 列看板</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <div class="bar-left">
+        <div class="title-group">
+          <h1 id="pageTitle">额度看板</h1>
+          <span class="meta-pill" id="countPill">加载中…</span>
+          <span class="meta-pill warn-pill" id="sourcePill" hidden></span>
+        </div>
+        <div class="search-wrap">
+          <svg class="search-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6">
+            <circle cx="7" cy="7" r="4.8"/>
+            <path d="M10.6 10.6L14 14" stroke-linecap="round"/>
+          </svg>
+          <input id="searchInput" type="search" placeholder="搜索供应商 / 账号 / 套餐…" autocomplete="off" spellcheck="false">
+        </div>
+        <div class="seg" id="filterSeg" role="group" aria-label="筛选">
+          <button type="button" data-filter="all" class="active">全部</button>
+          <button type="button" data-filter="ok">有余量</button>
+          <button type="button" data-filter="warn">预警</button>
+          <button type="button" data-filter="expiring">快过期</button>
+          <button type="button" data-filter="balance">余额</button>
+          <button type="button" data-filter="error">异常</button>
+        </div>
+      </div>
+
+      <div class="bar-right">
+        <select id="sortSelect" class="ctl-select" title="排序方式">
+          <option value="default">默认排序</option>
+          <option value="low">剩余最少优先</option>
+          <option value="expiring">最快过期优先</option>
+          <option value="name">名称 A-Z</option>
+        </select>
+
+        <div class="seg" id="colSeg" role="group" aria-label="列数">
+          <button type="button" data-cols="3">3列</button>
+          <button type="button" data-cols="4" class="active">4列</button>
+          <button type="button" data-cols="5">5列</button>
+        </div>
+
+        <div class="seg" id="layoutSeg" role="group" aria-label="布局">
+          <button type="button" data-layout="masonry" class="active">瀑布流</button>
+          <button type="button" data-layout="grid">网格</button>
+        </div>
+
+        <button type="button" class="ctl-btn" id="expandAllBtn" title="展开或折叠多账号明细">展开多账号</button>
+        <button type="button" class="ctl-btn" id="compactBtn" title="切换紧凑模式（隐藏走势图）">紧凑</button>
+        <button type="button" class="ctl-btn" id="maskBtn" title="切换账号打码">账号已打码</button>
+
+        <div class="seg" id="modeSeg" role="group" aria-label="已用或剩余">
+          <button type="button" data-left="0">已用</button>
+          <button type="button" data-left="1" class="active">剩余</button>
+        </div>
+
+        <div class="refresh-group">
+          <select id="refreshSelect" class="ctl-select" title="自动刷新间隔">
+            <option value="15">15秒</option>
+            <option value="30" selected>30秒</option>
+            <option value="60">60秒</option>
+            <option value="0">手动</option>
+          </select>
+          <button type="button" class="ctl-btn icon-only" id="refreshBtn" title="立即刷新">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M13.5 8a5.5 5.5 0 1 1-1.4-3.7"/>
+              <path d="M13.5 2.8v2.7h-2.7"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="board" class="board masonry" style="--cols: 4"></main>
+
+    <footer class="footbar">
+      <span id="updatedText">—</span>
+      <span class="foot-sep">·</span>
+      <button type="button" class="link-btn" id="toggleHiddenBtn">显示隐藏卡片</button>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

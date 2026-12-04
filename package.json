@@ -1,0 +1,61 @@
+{
+  "name": "magpie-quota-4col",
+  "version": "0.1.0",
+  "description": "Magpie 4-column full-width quota dashboard page plugin. 专做 4 列满宽展示的 Magpie 额度看板页面插件。",
+  "type": "module",
+  "main": "./index.mjs",
+  "files": [
+    "index.mjs",
+    "serve.mjs",
+    "lib",
+    "page",
+    "ui",
+    "LICENSE",
+    "README.md"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Retamonaurora/magpie-quota-4col.git"
+  },
+  "homepage": "https://github.com/Retamonaurora/magpie-quota-4col",
+  "scripts": {
+    "start": "node serve.mjs"
+  },
+  "engines": {
+    "magpie": ">=0.1.1340"
+  },
+  "keywords": [
+    "magpie",
+    "magpie-page",
+    "magpie-plugin",
+    "quota",
+    "dashboard"
+  ],
+  "license": "MIT",
+  "magpie": {
+    "name": "Quota 4-Col",
+    "summary": {
+      "en": "Full-width 4-column quota dashboard inside Magpie's window: provider-grouped cards, multi-account summaries, progress bars, expiry alerts, trend sparklines, daily credit strips, and 3/4/5-column switching.",
+      "zh": "Magpie 窗口内的满宽 4 列额度看板：按供应商聚合卡片、多账号汇总与折叠、进度条、过期提醒、趋势折线与每日积分条，支持 3/4/5 列与瀑布流/网格切换。"
+    },
+    "page": {
+      "title": "Quota 4-Col",
+      "titles": {
+        "en": "Quota 4-Col",
+        "zh": "额度 4 列",
+        "zh-TW": "額度 4 列"
+      },
+      "file": "page/index.html",
+      "icon": "page/icon.svg",
+      "service": {
+        "port": 3475,
+        "option": "port"
+      }
+    },
+    "options": {
+      "port": 3475
+    },
+    "permissions": [],
+    "icon": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTQiIGZpbGw9IiMxMTFmMzQiLz48cmVjdCB4PSIxMCIgeT0iMTQiIHdpZHRoPSI4IiBoZWlnaHQ9IjM2IiByeD0iMyIgZmlsbD0iIzNiODJmNiIvPjxyZWN0IHg9IjIyIiB5PSIxNCIgd2lkdGg9IjgiIGhlaWdodD0iMjQiIHJ4PSIzIiBmaWxsPSIjMjJjNTVlIi8+PHJlY3QgeD0iMzQiIHk9IjE0IiB3aWR0aD0iOCIgaGVpZ2h0PSIzMCIgcng9IjMiIGZpbGw9IiMzOGJkZjgiLz48cmVjdCB4PSI0NiIgeT0iMTQiIHdpZHRoPSI4IiBoZWlnaHQ9IjE4IiByeD0iMyIgZmlsbD0iI2Y1OWUwYiIvPjwvc3ZnPg=="
+  }
+}
