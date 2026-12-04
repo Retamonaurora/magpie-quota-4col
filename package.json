@@ -31,7 +31,11 @@
     "quota",
     "dashboard"
   ],
+  "author": "Retamonaurora",
   "license": "MIT",
+  "bugs": {
+    "url": "https://github.com/Retamonaurora/magpie-quota-4col/issues"
+  },
   "magpie": {
     "name": "Quota 4-Col",
     "summary": {
