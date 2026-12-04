@@ -527,7 +527,13 @@
     }
 
     const classes = ["pcard"];
-    if (group.hasError && group.accounts.every((a) => a.windows.length === 0)) classes.push("is-error");
+    if (group.hasError && group.accounts.every((a) => a.windows.length === 0)) {
+      classes.push("is-error");
+    } else if (group.minRemaining !== null && group.minRemaining <= 10) {
+      classes.push("is-low");
+    } else if (group.hasExpiringSoon || (group.minRemaining !== null && group.minRemaining <= 20)) {
+      classes.push("is-warn");
+    }
     if (group.allHidden) classes.push("is-hidden");
 
     return `<article class="${classes.join(" ")}" data-provider="${esc(group.provider)}">
